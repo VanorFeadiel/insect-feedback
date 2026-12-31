@@ -66,10 +66,14 @@ module InsectFeedback
         WorldStaticModel = Poultice,
     }
 
+    /* Known to whoever knows the game's "Herbalist" recipe: the traits Herbalist (also park rangers) and Bushcrafter, and readers of
+       the magazine Wilderness Survival. The game checks it itself, so characters made earlier have it too. */
     craftRecipe CrushThymePulp
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -87,6 +91,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -104,6 +110,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -121,6 +129,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -138,6 +148,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -155,6 +167,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs
@@ -172,6 +186,8 @@ module InsectFeedback
     {
         timedAction = MixingMortarPestle,
         time = 60,
+        NeedToBeLearn = true,
+        MetaRecipe = Herbalist,
         Tags = AnySurfaceCraft;Health,
         category = Medical,
         inputs

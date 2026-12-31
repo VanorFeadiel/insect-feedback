@@ -1,7 +1,7 @@
 # Insect Bites: Messages and Repellent
 
 Add-on for Project Zomboid Build 42, single player. For the map mods **Isolated Isle** (Workshop 3683274299), **Restless Waters** (3807554391)
-and **Lost Province** (3815128534) by Oppolla, whose insects bite and sting without saying so. Version 0.4, **in testing**: checked in the game's own
+and **Lost Province** (3815128534) by Oppolla, whose insects bite and sting without saying so. Version 0.5, **in testing**: checked in the game's own
 engine, not much in play yet. English and French.
 
 It is not made by the author of the maps, contains none of their files and changes none of them. Without one of the maps the insects,
@@ -14,7 +14,8 @@ and enable the mod for your save.
 ## What it does
 - **Messages:** which insect got you and where ("Mosquito bite: Left Forearm"), when protection starts and when it wears off.
 - **Insect Repellent**, the game's own item, now works: right-click it. Each dose keeps insects away for 6 hours; a full can holds 20.
-- **Herbs:** crush one fresh herb in any mortar (Medical recipes, nothing to learn) and rub the pulp on your skin. Some also work as they are.
+- **Herbs:** crush one fresh herb in any mortar (Medical recipes) and rub the pulp on your skin. Some also work as they are.
+  Crushing takes knowledge: the Herbalist or Bushcrafter trait, being a park ranger, or the magazine Wilderness Survival. Rubbing on does not.
 - **Clothes** block bites at the strength the maps intended. In the current game version they had stopped doing so.
 
 | Herb | Pulp | Straight from the plant |
@@ -39,6 +40,7 @@ All three maps ship the same `Insects/BitingInsectsSystem.lua`. Its functions ar
 - Protection is `modData.insectRepellentTime`, in world age hours. The maps' script already checked it, but nothing ever set it.
 - Their script looks worn items up by the old text name of the slot, while the game now returns `ItemBodyLocation` objects.
   `InsectFeedback_Clothes.lua` hands their function the names it expects, so their own numbers are used.
+- The pulp recipes have the game's `Herbalist` recipe as `MetaRecipe`, so the game itself decides who knows them.
 - All durations are in `source/lua/shared/InsectFeedback/InsectFeedback_Core.lua`.
 
 ## Building

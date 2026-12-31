@@ -115,6 +115,8 @@ section("mortar", function()
         if done then logic:getCreatedOutputItems(made); logic:getRecipeData():processDestroyAndUsedItems(me) end
         return done, made
     end
+    check("without the knowledge crafting is refused, like the game's own poultice", not craft("Base.Thyme", "ThymePulp", "Base.MortarPestle") and not me:isRecipeActuallyKnown(sm:getCraftRecipe("MakePlantainPoultice")))
+    me:learnRecipe("Herbalist")
     for herb, pulp in pairs({ Thyme = "ThymePulp", Oregano = "OreganoPulp", LemonGrass = "LemonGrassPulp", Basil = "BasilPulp", Rosemary = "RosemaryPulp", MintHerb = "MintPulp", Lavender = "LavenderPulp" }) do
         local done, made = craft("Base." .. herb, pulp, "Base.MortarPestle", false, 2)
         local item = made:size() == 1 and made:get(0); local id = "InsectFeedback." .. pulp
@@ -136,7 +138,25 @@ section("mortar", function()
     check("ceramic mortar works too", craft("Base.Thyme", "ThymePulp", "Base.CeramicMortarandPestle") == true)
     check("no mortar, no pulp", not craft("Base.Thyme", "ThymePulp"))
     check("rotten herbs make no pulp", not craft("Base.Thyme", "ThymePulp", "Base.MortarPestle", true))
-    check("no recipe to learn", not sm:getCraftRecipe("InsectFeedback.CrushThymePulp"):needToBeLearn())
+    -- who knows how: a new character each time
+    local function person() local d, c = SurvivorDesc.new(), ImmutableColor.new(0.3, 0.2, 0.1, 1); local v = d:getHumanVisual(); v:setHairColor(c); v:setBeardColor(c); v:setNaturalHairColor(c); v:setNaturalBeardColor(c); v:setSkinTextureName("MaleBody01"); return IsoPlayer.new(nil, d, 0, 0, 0) end
+    local function known(p)
+        local n = 0
+        for id in pairs(F.HOURS) do local pulp = id:match("^InsectFeedback%.(.+)$"); if pulp then
+            if p:isRecipeActuallyKnown(sm:getCraftRecipe("InsectFeedback.Crush" .. pulp)) then n = n + 1 end
+        end end
+        return n
+    end
+    local function learnAll(p, list) for i = 0, list:size() - 1 do p:learnRecipe(list:get(i)) end end
+    check("without the knowledge: none of the 7", known(person()) == 0, known(person()))
+    for name, trait in pairs({ Herbalist = CharacterTrait.HERBALIST, ["park ranger's Herbalist"] = CharacterTrait.HERBALIST_PROF, Bushcrafter = CharacterTrait.WILDERNESS_KNOWLEDGE }) do
+        local p = person(); learnAll(p, CharacterTraitDefinition.getCharacterTraitDefinition(trait):getGrantedRecipes()); check(name .. " trait: all 7", known(p) == 7, known(p))
+    end
+    local reader = person(); learnAll(reader, sm:getItem("Base.HerbalistMag"):getLearnedRecipes()); check("Wilderness Survival magazine: all 7", known(reader) == 7, known(reader))
+    local hunter = person(); learnAll(hunter, sm:getItem("Base.HuntingMag1"):getLearnedRecipes()); check("another magazine: none", known(hunter) == 0, known(hunter))
+    local menuCheck = function(name) return CraftRecipeManager.hasPlayerLearnedRecipe(sm:getCraftRecipe(name), person()) end
+    check("the crafting menu treats it like the game's poultice", menuCheck("InsectFeedback.CrushThymePulp") == menuCheck("MakePlantainPoultice"), "shown when not learned: " .. tostring(menuCheck("MakePlantainPoultice")) .. ", sandbox option: " .. tostring(getSandboxOptions():getOptionByName("SeeNotLearntRecipe"):getValue()))
+    local plain = person(); check("fresh herbs need no knowledge", ISApplyInsectRepellent:new(plain, plain:getInventory():AddItem("Base.Basil")):isValid())
     me:getModData().insectRepellentTime = nil
 end)
 
