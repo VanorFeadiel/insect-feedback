@@ -16,12 +16,22 @@ F.SLOTS = {
     [L.KNEE_LEFT] = "KneeLeft", [L.KNEE_RIGHT] = "KneeRight", [L.UNDERWEAR] = "Underwear",
 }
 
--- what the maps' function asks of a player, with the slots as text
-local function named(player)
+-- an open hole at the place that is bitten: the garment is no help there. A patch closes it.
+function F.hasHole(item, blood)
+    if not instanceof(item, "Clothing") then return false end
+    local visual = item:getVisual()
+    return visual ~= nil and visual:getHole(blood) > 0 and item:getPatchType(blood) == nil
+end
+
+-- What the maps' function asks of a player: the worn items, without those that have a hole where the insect bites. Slots are given as
+-- the text names it expects, or as they are.
+local function covered(player, asText)
     local worn, list = player:getWornItems(), {}
     for i = 0, worn and worn:size() - 1 or -1 do
-        local slot = F.SLOTS[worn:get(i):getLocation()]
-        if slot then table.insert(list, { getLocation = function() return slot end }) end
+        local w = worn:get(i)
+        local slot = w:getLocation()
+        if asText then slot = F.SLOTS[slot] end
+        if slot and not (F.spot and F.hasHole(w:getItem(), F.spot.blood)) then table.insert(list, { getLocation = function() return slot end }) end
     end
     local items = { isEmpty = function() return #list == 0 end, size = function() return #list end, get = function(_, i) return list[i + 1] end }
     return { getWornItems = function() return items end }
@@ -32,8 +42,11 @@ function F.hookClothes()
     if not B or F.hookedClothes == B or not B.calculateDefense then return end
     F.hookedClothes = B
     local defense = B.calculateDefense
-    -- the larger of the two, so that nothing breaks or counts twice if the maps are repaired one day
-    B.calculateDefense = function(player, zone) return math.max(defense(player, zone), defense(named(player), zone)) end
+    -- The larger of the two, so that nothing breaks or counts twice if the maps are repaired one day.
+    B.calculateDefense = function(player, zone)
+        if F.spot then zone = F.zoneOf(F.spot.part) end
+        return math.max(defense(covered(player, true), zone), defense(covered(player, false), zone))
+    end
 end
 
 Events.OnGameStart.Add(F.hookClothes)

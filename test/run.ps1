@@ -13,6 +13,12 @@ foreach ($m in $maps.Keys) {
   if ($m -eq 'isle') { Copy-Item "$env:USERPROFILE\Zomboid\mods\RealWeightsNutrition\42\media\scripts\RealWeightsNutrition_items.txt" "$c\mods\$id\42\media\scripts\" }      # this run also with the real herb weights
   Copy-Item "$other\before.lua" "$z\zz_before.lua"; Copy-Item "$t\test.lua" "$z\zz_test.lua"
   & $py "$other\make_harness.py" 'C:\llm\local-llm-setup\pz-real-calories\test-tools\work\harness_player.py' "$c\harness\harness.py"
+  # clothes need their models loaded, or they have no holes
+  $h = [IO.File]::ReadAllText("$c\harness\harness.py"); $tr = 'stat(Z + "core/Translator", "loadFiles", "()V")'
+  if (-not $h.Contains($tr)) { 'harness has changed: cannot load clothes'; exit 1 }
+  $pop = 'Z + "core/skinnedmodel/population/'; $fs = 'getst(Z + "GameWindow", "fileSystem", "Lzombie/fileSystem/FileSystem;"); call(Z + "fileSystem/FileSystem", '
+  $h = $h.Replace($tr, $tr + '; getst(' + $pop + 'ClothingItemAssetManager", "instance", "Lzombie/core/skinnedmodel/population/ClothingItemAssetManager;"); getst(' + $pop + 'ClothingItem", "ASSET_TYPE", "Lzombie/asset/AssetType;"); getst(Z + "GameWindow", "assetManagers", "Lzombie/asset/AssetManagers;"); call(' + $pop + 'ClothingItemAssetManager", "create", "(Lzombie/asset/AssetType;Lzombie/asset/AssetManagers;)V"); stat(' + $pop + 'OutfitManager", "init", "()V"); lab("wait"); ' + $fs + '"updateAsyncTransactions", "()V"); ' + $fs + '"hasWork", "()Z"); jmp(0x9a, "wait")')
+  [IO.File]::WriteAllText("$c\harness\harness.py", $h, (New-Object Text.UTF8Encoding $false))
   & $py -I "$c\harness\harness.py" "$c\harness\Harness.class" sandbox
   $a = @('--enable-native-access=ALL-UNNAMED', '--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED', '-Xms64m', '-Xmx1500m', '-XX:+UseSerialGC', '-XX:ActiveProcessorCount=2', '-Djava.library.path=./natives/;./natives/win64/;./',
     '-cp', "`"./;projectzomboid.jar;$c\harness`"", 'Harness', "`"$c`"", "`"$c\items.txt`"", $id, "`"$z\zz_before.lua`"", "`"$z\zz_test.lua`"")

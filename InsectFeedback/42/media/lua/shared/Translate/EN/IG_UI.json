@@ -16,5 +16,7 @@
     "IGUI_IF_Left": "Current protection: %1 left",
     "IGUI_IF_Minutes": "%1 minutes",
     "IGUI_IF_Hour": "1 hour",
-    "IGUI_IF_Hours": "%1 hours"
+    "IGUI_IF_Hours": "%1 hours",
+    "IGUI_IF_LeftEar": "Behind the Left Ear",
+    "IGUI_IF_RightEar": "Behind the Right Ear"
 }

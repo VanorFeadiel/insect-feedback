@@ -11,6 +11,8 @@ local F, B, me = InsectFeedback, BitingInsectSystem, nil
 local realHas = B.hasRepellent
 B.getFreeEmitterFromPool = function() return nil end        -- no sound card
 
+local function wear(list) me:clearWornItems(); for _, id in ipairs(list) do local i = instanceItem(id); if not i then error("no item " .. id) end; me:setWornItem(i:getBodyLocation(), i) end end
+
 section("setup", function()
     IsoCell.new(10, 10)
     local desc, c = SurvivorDesc.new(), ImmutableColor.new(0.3, 0.2, 0.1, 1); local v = desc:getHumanVisual()
@@ -31,13 +33,27 @@ section("bites", function()
         B.applyBite(me, insect)
         local hurt = {}
         for i = 0, parts - 1 do if me:getBodyDamage():getBodyPart(BodyPartType.FromIndex(i)):getHealth() < before[i] then table.insert(hurt, BodyPartType.getDisplayName(BodyPartType.FromIndex(i))) end end
-        check(key .. ": one message, naming the part really hurt", #said == 1 and #hurt == 1 and F.TEXTS[insect.name] and said[1] == "-" .. getText(F.TEXTS[insect.name], hurt[1]), tostring(said[1]) .. " | hurt: " .. table.concat(hurt, ","))
+        check(key .. ": one message, naming the part really hurt", #said == 1 and #hurt == 1 and F.TEXTS[insect.name] and (said[1] == "-" .. getText(F.TEXTS[insect.name], hurt[1]) or hurt[1] == "Head" and insect.name == "Mosquito" and said[1]:find("Ear")), tostring(said[1]) .. " | hurt: " .. table.concat(hurt, ","))
         check(key .. ": the bite still adds stress", me:getStats():get(CharacterStat.STRESS) > stress)
         me:getStats():set(CharacterStat.STRESS, 0)
     end
     local defense = B.calculateDefense; B.calculateDefense = function() return 1.1 end; said = {}
     B.applyBite(me, B.Insects.mosquito); check("a blocked bite says nothing", #said == 0); B.calculateDefense = defense
-    check("unknown insect gets the general text", F.message({ name = "Louse" }, 0) == getText("IGUI_IF_Insect", "Left Hand"), F.message({ name = "Louse" }, 0))
+    check("unknown insect gets the general text", F.message({ name = "Louse" }, { part = BodyPartType.Hand_L }) == getText("IGUI_IF_Insect", "Left Hand"))
+    local total = 0; for _, m in ipairs(F.MOSQUITO) do total = total + m[2] end; check("mosquito weights add up to 100", total == 100, total)
+    for i = 0, BodyPartType.ToIndex(BodyPartType.MAX) - 1 do local p = BodyPartType.FromIndex(i); if BloodBodyPartType.ToIndex(BloodBodyPartType.FromString(BodyPartType.ToString(p))) ~= i then check("the two lists of body parts agree", false, BodyPartType.ToString(p)) end end
+    -- where do they land?
+    local allowed = { black_fly = "head", midges = "head", deer_fly = "upper", horse_fly = "upper", yellowjacket = "upper", stable_fly = "legs" }
+    for key, insect in pairs(B.Insects) do
+        said = {}; local n, wrong, ears, top = {}, 0, 0, nil
+        for _ = 1, 2000 do B.applyBite(me, insect); me:getStats():set(CharacterStat.STRESS, 0); me:getBodyDamage():RestoreToFullHealth() end
+        for _, s in ipairs(said) do local where = s:match(": (.+)$"); n[where] = (n[where] or 0) + 1; if where:find("Ear") then ears = ears + 1 end end
+        local list, kinds = {}, 0; for where, c in pairs(n) do kinds = kinds + 1; table.insert(list, { where, c }) end; table.sort(list, function(a, b) return a[2] > b[2] end)
+        local zones = { head = { Head = 1, Neck = 1 }, legs = { ["Left Thigh"] = 1, ["Right Thigh"] = 1, ["Left Shin"] = 1, ["Right Shin"] = 1, ["Left Foot"] = 1, ["Right Foot"] = 1 }, upper = { ["Upper Torso"] = 1, ["Lower Torso"] = 1, ["Left Upper Arm"] = 1, ["Right Upper Arm"] = 1, ["Left Forearm"] = 1, ["Right Forearm"] = 1 } }
+        if allowed[key] then for where in pairs(n) do if not zones[allowed[key]][where] then wrong = wrong + 1 end end end
+        local text = {}; for i = 1, math.min(4, #list) do table.insert(text, list[i][1] .. " " .. string.format("%.0f%%", list[i][2] / 20)) end
+        check(key .. " lands where it should", #said == 2000 and wrong == 0 and (key ~= "mosquito" or kinds == 18 and ears > 280 and ears < 440), kinds .. " places: " .. table.concat(text, ", "))
+    end
 end)
 
 local function menu(item)
@@ -162,7 +178,6 @@ end)
 
 section("clothes", function()
     local broken = B.calculateDefense
-    local function wear(list) me:clearWornItems(); for _, id in ipairs(list) do local i = instanceItem(id); if not i then error("no item " .. id) end; me:setWornItem(i:getBodyLocation(), i) end end
     wear({ "Base.Trousers", "Base.Shirt_CamoGreen" }); check("before the fix nothing protects", broken(me, "upper") == 0 and broken(me, "legs") == 0)
     F.hookClothes(); local once = B.calculateDefense; F.hookClothes(); check("clothes hooked once only", B.calculateDefense == once and once ~= broken)
     local function near(a, b) return math.abs(a - b) < 0.0001 end
@@ -179,10 +194,68 @@ section("clothes", function()
         check(c[1], near(h, c[3]) and near(u, c[4]) and near(l, c[5]), string.format("head %.2f, upper %.2f, legs %.2f", h, u, l))
     end
     local n = 0; for location, slot in pairs(F.SLOTS) do n = n + 1; if location == nil then n = -999 end end; check("all slots exist in the game", n == 39, n)
-    local function bites(times) said = {}; for _ = 1, times do B.applyBite(me, B.Insects.mosquito); me:getStats():set(CharacterStat.STRESS, 0); me:getBodyDamage():RestoreToFullHealth() end; return #said end
+    -- holes and patches
+    local BB = BloodBodyPartType
+    local function at(part, blood, zone) F.spot = { part = part, blood = blood or BB.FromIndex(BodyPartType.ToIndex(part)) }; local d = B.calculateDefense(me, zone or "upper"); F.spot = nil; return d end
+    wear({ "Base.Tshirt_ArmyGreen", "Base.Jacket_Varsity" }); local jacket = me:getWornItem(ItemBodyLocation.JACKET); local PL, PR = BodyPartType.ForeArm_L, BodyPartType.ForeArm_R
+    check("whole jacket over a T-shirt", near(at(PL), 1 - 0.7 * 0.2), at(PL))
+    jacket:getVisual():setHole(BB.ForeArm_L)
+    check("hole in the left forearm: only the T-shirt counts there", near(at(PL), 0.3), at(PL)); check("the right forearm is still covered", near(at(PR), 0.86), at(PR))
+    me:getInventory():AddItem("Base.DenimStrips"); jacket:addPatch(me, BB.ForeArm_L, me:getInventory():getFirstType("DenimStrips"))
+    check("a patch closes it", near(at(PL), 0.86), at(PL)); jacket:removePatch(BB.ForeArm_L)
+    check("patch removed: open again", near(at(PL), 0.3), at(PL) .. ", game's own hole value " .. jacket:getVisual():getHole(BB.ForeArm_L))
+    jacket:getVisual():setHole(BB.Back); check("a hole in the back counts for the back only", near(at(BodyPartType.Torso_Upper, BB.Back), 0.3) and near(at(BodyPartType.Torso_Upper), 0.86))
+    wear({ "Base.Trousers", "Base.Shoes_ArmyBoots", "Base.Jacket_Varsity", "Base.Hat_BaseballCap" })
+    check("a bite is checked against the clothes of its own area", near(at(BodyPartType.Head), 0.4) and near(at(PL), 0.8) and near(at(BodyPartType.LowerLeg_L), 0.94))
+    wear({}); check("bare skin with holes nowhere", at(PL) == 0)
+    local function bites(times) said = {}; for _ = 1, times do B.applyBite(me, B.Insects.horse_fly); me:getStats():set(CharacterStat.STRESS, 0); me:getBodyDamage():RestoreToFullHealth() end; return #said end
     wear({}); local bare = bites(1000); wear({ "Base.Tshirt_ArmyGreen" }); local shirt = bites(1000); wear({ "Base.Shirt_CamoGreen", "Base.Jacket_Varsity" }); local covered = bites(1000)
-    check("1000 mosquitoes: bites match the numbers, one message each", bare == 1000 and shirt > 640 and shirt < 760 and covered > 45 and covered < 120, bare .. " bare, " .. shirt .. " in a T-shirt, " .. covered .. " in shirt and jacket")
+    check("1000 horse flies: bites match the numbers, one message each", bare == 1000 and shirt > 640 and shirt < 760 and covered > 45 and covered < 120, bare .. " bare, " .. shirt .. " in a T-shirt, " .. covered .. " in shirt and jacket")
     wear({})
+end)
+
+-- What the bites cost: ten hours (8:00 to 18:00) outdoors in the deepest woods, standing still, through the maps' own loop. Healing is the game's own function
+-- at its normal rate for a fed and rested character with days of 90 minutes: 0.002 x 48 a second, 3.75 seconds a minute.
+section("health", function()
+    local HEAL, RUNS, realTime = 0.002 * 48 * 3.75, 20, getGameTime
+    local body, square = me:getBodyDamage(), { getRoom = function() end, getCell = function() return { getHeatSourceTemperature = function() return 0 end } end }
+    local fake = { isDead = function() return false end, getVehicle = function() end, getX = function() return 0 end, getY = function() return 0 end, getZ = function() return 0 end, getSquare = function() return square end, getCurrentSquare = function() return square end,
+        isOutside = function() return true end, getModData = function() return {} end, isSprinting = function() return false end, isRunning = function() return false end, isPlayerMoving = function() return false end }
+    local month, hour, minute = 4, 8, 100000
+    getGameTime = function() return { getWorldAgeHours = function() return 1 end, getMonth = function() return month end, getHour = function() return hour end, getMinutesStamp = function() minute = minute + 1; return minute end } end
+    getPlayer = function() return fake end; getClimateManager = function() return { getTemperature = function() return 20 end } end
+    InsectManager.intensity = 95; B.isInitialized = true
+    local keep, pickSpot, zoneOf, bites = B.applyBite, F.pickSpot, F.zoneOf, 0
+    local zone
+    local function old(on)      -- as in 0.5: the maps' wrong part numbers, clothes checked for the insect's own zone
+        F.pickSpot = on and function(insect, pick) zone = insect.zone; local _, i = pick(zone); return { part = BodyPartType.FromIndex(i), blood = BloodBodyPartType.FromIndex(i) } end or pickSpot
+        F.zoneOf = on and function() return zone end or zoneOf
+    end
+    B.applyBite = function(_, insect) said = {}; keep(me, insect); bites = bites + #said; me:getStats():set(CharacterStat.STRESS, 0); me:getStats():set(CharacterStat.UNHAPPINESS, 0); me:getStats():set(CharacterStat.PAIN, 0) end
+    local function health() body:calculateOverallHealth(); return body:getOverallBodyHealth() end
+    local function day(heal)
+        local sum, worst, count = 0, 100, 0
+        for _ = 1, RUNS do
+            body:RestoreToFullHealth(); bites = 0
+            for h = 8, 17 do hour = h; for _ = 1, 60 do B.onTick(); if heal then body:AddGeneralHealth(HEAL) end end end
+            local left = health(); sum, worst, count = sum + left, math.min(worst, left), count + bites
+        end
+        return sum / RUNS, worst, count / RUNS
+    end
+    local names = { [4] = "May", [6] = "July" }
+    for _, dress in ipairs({ { "naked", {} }, { "T-shirt, trousers, shoes", { "Base.Tshirt_ArmyGreen", "Base.Trousers", "Base.Shoes_ArmyBoots" } }, { "cap, shirt, jacket, trousers, boots", { "Base.Hat_BaseballCap", "Base.Shirt_FormalWhite", "Base.Jacket_Varsity", "Base.Trousers", "Base.Shoes_ArmyBoots" } } }) do
+        wear(dress[2])
+        for _, m in ipairs({ 4, 6 }) do
+            month = m
+            for _, v in ipairs({ "0.5", "now" }) do
+                old(v == "0.5"); local raw, _, n = day(false); local net, worst = day(true); old(false)
+                check(string.format("health, %s, %s, %s", names[m], dress[1], v), net > 50, string.format("%.0f bites, costs %.1f without healing, %.1f with (worst day %.1f)", n, 100 - raw, 100 - net, 100 - worst))
+            end
+        end
+    end
+    local w8 = {}; for i = 0, BodyPartType.ToIndex(BodyPartType.MAX) - 1 do table.insert(w8, BodyPartType.ToString(BodyPartType.FromIndex(i)) .. string.format(" %.2f", BodyPartType.getDamageModifyer(i))) end
+    check("share of a part's damage that counts for health", true, table.concat(w8, ", "))
+    B.applyBite = keep; getPlayer = function() return me end; getGameTime = realTime; body:RestoreToFullHealth(); wear({})
 end)
 
 section("action", function()

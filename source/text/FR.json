@@ -17,7 +17,9 @@
         "IGUI_IF_Left": "Protection actuelle : encore %1",
         "IGUI_IF_Minutes": "%1 minutes",
         "IGUI_IF_Hour": "1 heure",
-        "IGUI_IF_Hours": "%1 heures"
+        "IGUI_IF_Hours": "%1 heures",
+        "IGUI_IF_LeftEar": "derrière l'oreille gauche",
+        "IGUI_IF_RightEar": "derrière l'oreille droite"
     },
     "ItemName": {
         "InsectFeedback.ThymePulp": "Pulpe de thym",
