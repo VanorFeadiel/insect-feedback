@@ -1,0 +1,40 @@
+{
+    "IG_UI": {
+        "IGUI_IF_Mosquito": "Mosquito bite: %1",
+        "IGUI_IF_BlackFly": "Black fly bite: %1",
+        "IGUI_IF_DeerFly": "Deer fly bite: %1",
+        "IGUI_IF_HorseFly": "Horse fly bite: %1",
+        "IGUI_IF_StableFly": "Stable fly bite: %1",
+        "IGUI_IF_Midge": "Midge bite: %1",
+        "IGUI_IF_Yellowjacket": "Yellowjacket sting: %1",
+        "IGUI_IF_Insect": "Insect bite: %1",
+        "IGUI_IF_Applying": "Applying repellent",
+        "IGUI_IF_Protected": "Protected from insects for %1",
+        "IGUI_IF_WornOff": "Your insect repellent has worn off",
+        "IGUI_IF_Spray": "Apply insect repellent (%1 doses left)",
+        "IGUI_IF_Rub": "Rub on skin against insects",
+        "IGUI_IF_Tip": "Keeps insects away for %1. Doses do not add up.",
+        "IGUI_IF_Left": "Current protection: %1 left",
+        "IGUI_IF_Minutes": "%1 minutes",
+        "IGUI_IF_Hour": "1 hour",
+        "IGUI_IF_Hours": "%1 hours"
+    },
+    "ItemName": {
+        "InsectFeedback.ThymePulp": "Thyme Pulp",
+        "InsectFeedback.OreganoPulp": "Oregano Pulp",
+        "InsectFeedback.LemonGrassPulp": "Lemongrass Pulp",
+        "InsectFeedback.BasilPulp": "Basil Pulp",
+        "InsectFeedback.RosemaryPulp": "Rosemary Pulp",
+        "InsectFeedback.MintPulp": "Mint Pulp",
+        "InsectFeedback.LavenderPulp": "Lavender Pulp"
+    },
+    "Recipes": {
+        "CrushThymePulp": "Crush Thyme into Pulp",
+        "CrushOreganoPulp": "Crush Oregano into Pulp",
+        "CrushLemonGrassPulp": "Crush Lemongrass into Pulp",
+        "CrushBasilPulp": "Crush Basil into Pulp",
+        "CrushRosemaryPulp": "Crush Rosemary into Pulp",
+        "CrushMintPulp": "Crush Mint into Pulp",
+        "CrushLavenderPulp": "Crush Lavender into Pulp"
+    }
+}

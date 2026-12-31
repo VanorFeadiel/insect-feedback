@@ -1,0 +1,40 @@
+{
+    "IG_UI": {
+        "IGUI_IF_Mosquito": "Piqûre de maringouin : %1",
+        "IGUI_IF_BlackFly": "Morsure de mouche noire : %1",
+        "IGUI_IF_DeerFly": "Morsure de mouche à chevreuil : %1",
+        "IGUI_IF_HorseFly": "Morsure de taon : %1",
+        "IGUI_IF_StableFly": "Morsure de mouche d'étable : %1",
+        "IGUI_IF_Midge": "Morsure de brûlot : %1",
+        "IGUI_IF_Yellowjacket": "Piqûre de guêpe : %1",
+        "IGUI_IF_Insect": "Piqûre d'insecte : %1",
+        "IGUI_IF_Applying": "Application du chasse-moustiques",
+        "IGUI_IF_Protected": "Protection contre les insectes pendant %1",
+        "IGUI_IF_WornOff": "Votre chasse-moustiques ne fait plus effet",
+        "IGUI_IF_Spray": "Appliquer le chasse-moustiques (doses restantes : %1)",
+        "IGUI_IF_Rub": "Frotter sur la peau contre les insectes",
+        "IGUI_IF_Tip": "Éloigne les insectes pendant %1. Les doses ne s'additionnent pas.",
+        "IGUI_IF_Left": "Protection actuelle : encore %1",
+        "IGUI_IF_Minutes": "%1 minutes",
+        "IGUI_IF_Hour": "1 heure",
+        "IGUI_IF_Hours": "%1 heures"
+    },
+    "ItemName": {
+        "InsectFeedback.ThymePulp": "Pulpe de thym",
+        "InsectFeedback.OreganoPulp": "Pulpe d'origan",
+        "InsectFeedback.LemonGrassPulp": "Pulpe de citronnelle",
+        "InsectFeedback.BasilPulp": "Pulpe de basilic",
+        "InsectFeedback.RosemaryPulp": "Pulpe de romarin",
+        "InsectFeedback.MintPulp": "Pulpe de menthe",
+        "InsectFeedback.LavenderPulp": "Pulpe de lavande"
+    },
+    "Recipes": {
+        "CrushThymePulp": "Broyer du thym en pulpe",
+        "CrushOreganoPulp": "Broyer de l'origan en pulpe",
+        "CrushLemonGrassPulp": "Broyer de la citronnelle en pulpe",
+        "CrushBasilPulp": "Broyer du basilic en pulpe",
+        "CrushRosemaryPulp": "Broyer du romarin en pulpe",
+        "CrushMintPulp": "Broyer de la menthe en pulpe",
+        "CrushLavenderPulp": "Broyer de la lavande en pulpe"
+    }
+}

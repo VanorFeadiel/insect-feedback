@@ -1,0 +1,187 @@
+module InsectFeedback
+{
+    imports { Base }
+
+    /* Herbs crushed in a mortar. Looks like the game's own poultices, and like them it keeps. */
+    item ThymePulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item OreganoPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item LemonGrassPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item BasilPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item RosemaryPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item MintPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    item LavenderPulp
+    {
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = MashedHerbs,
+        WorldStaticModel = Poultice,
+    }
+
+    craftRecipe CrushThymePulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.Thyme] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.ThymePulp,
+        }
+    }
+
+    craftRecipe CrushOreganoPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.Oregano] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.OreganoPulp,
+        }
+    }
+
+    craftRecipe CrushLemonGrassPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.LemonGrass] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.LemonGrassPulp,
+        }
+    }
+
+    craftRecipe CrushBasilPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.Basil] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.BasilPulp,
+        }
+    }
+
+    craftRecipe CrushRosemaryPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.Rosemary] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.RosemaryPulp,
+        }
+    }
+
+    craftRecipe CrushMintPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.MintHerb] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.MintPulp,
+        }
+    }
+
+    craftRecipe CrushLavenderPulp
+    {
+        timedAction = MixingMortarPestle,
+        time = 60,
+        Tags = AnySurfaceCraft;Health,
+        category = Medical,
+        inputs
+        {
+            item 1 tags[base:mortarpestle] mode:keep,
+            item 1 [Base.Lavender] flags[ItemCount],
+        }
+        outputs
+        {
+            item 1 InsectFeedback.LavenderPulp,
+        }
+    }
+}

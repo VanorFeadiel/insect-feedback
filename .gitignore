@@ -1,0 +1,6 @@
+# Made by test\run.ps1: holds copies of other people's mods. Never upload.
+/test/data_*/
+
+__pycache__/
+*.pyc
+*.bak
