@@ -1,0 +1,7 @@
+{
+    "Sandbox_KnoxInsects": "Insectes agaçants de la région de Knox",
+    "Sandbox_KnoxInsects_BiteRate": "Fréquence des piqûres (%)",
+    "Sandbox_KnoxInsects_BiteRate_tooltip": "100 est la normale, 50 deux fois moins souvent, 0 jamais. Compte aussi pour les tiques et les aoûtats.",
+    "Sandbox_KnoxInsects_TickFever": "Fièvre à tiques",
+    "Sandbox_KnoxInsects_TickFever_tooltip": "Une tique qui reste accrochée plus de 12 heures peut vous donner une fièvre quelques jours plus tard. Les antibiotiques la guérissent. Ce n'est jamais l'infection des zombies."
+}

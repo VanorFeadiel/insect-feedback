@@ -1,0 +1,6 @@
+name=Knox Country Annoying Insects - Acadian Odyssey addon
+id=InsectFeedback
+description=For the Acadian Odyssey maps: Isolated Isle, Restless Waters and Lost Province. Their own insects replace the flying insects of Knox Country Annoying Insects, and now tell you when and where they bite or sting. Bites land on the right part of the body, and clothes block them at the strength those maps intended, unless there is a hole where the insect bites. Ticks, chiggers, repellent and herbs come from the main mod. Can stay on for every save: it does nothing on other maps. Needs Knox Country Annoying Insects. Single player.
+modversion=0.7
+versionMin=42.22.0
+require=\KnoxInsects

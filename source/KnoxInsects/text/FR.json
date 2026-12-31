@@ -1,0 +1,61 @@
+{
+    "IG_UI": {
+        "IGUI_KI_TickFound": "Vous trouvez une tique : %1",
+        "IGUI_KI_TickFelt": "Vous sentez une bosse. Une tique : %1",
+        "IGUI_KI_NoTicks": "Aucune tique trouvée",
+        "IGUI_KI_TickOut": "La tique est retirée",
+        "IGUI_KI_Chiggers": "Plaques qui démangent, des aoûtats : %1",
+        "IGUI_KI_Fever": "Vous êtes fiévreux et vos articulations vous font mal",
+        "IGUI_KI_FeverGone": "La fièvre est tombée",
+        "IGUI_KI_Check": "Vérifier si vous avez des tiques",
+        "IGUI_KI_CheckTip": "Examinez-vous. Derrière les oreilles et dans le dos, elles passent facilement inaperçues.",
+        "IGUI_KI_Pull": "Retirer la tique : %1",
+        "IGUI_KI_PullTweezers": "Avec une pince à épiler, proprement. Plus vite elle est retirée, plus le risque de fièvre est faible.",
+        "IGUI_KI_PullFingers": "Avec les doigts : un peu plus risqué qu'avec une pince à épiler, mais mieux que de la laisser là.",
+        "IGUI_IF_Mosquito": "Piqûre de maringouin : %1",
+        "IGUI_IF_BlackFly": "Morsure de mouche noire : %1",
+        "IGUI_IF_DeerFly": "Morsure de mouche à chevreuil : %1",
+        "IGUI_IF_HorseFly": "Morsure de taon : %1",
+        "IGUI_IF_StableFly": "Morsure de mouche d'étable : %1",
+        "IGUI_IF_Midge": "Morsure de brûlot : %1",
+        "IGUI_IF_Yellowjacket": "Piqûre de guêpe : %1",
+        "IGUI_IF_Insect": "Piqûre d'insecte : %1",
+        "IGUI_IF_Applying": "Application du chasse-moustiques",
+        "IGUI_IF_Protected": "Protection contre les insectes pendant %1",
+        "IGUI_IF_WornOff": "Votre chasse-moustiques ne fait plus effet",
+        "IGUI_IF_Spray": "Appliquer le chasse-moustiques (doses restantes : %1)",
+        "IGUI_IF_Rub": "Frotter sur la peau contre les insectes",
+        "IGUI_IF_Tip": "Éloigne les insectes pendant %1. Les doses ne s'additionnent pas.",
+        "IGUI_IF_Left": "Protection actuelle : encore %1",
+        "IGUI_IF_Minutes": "%1 minutes",
+        "IGUI_IF_Hour": "1 heure",
+        "IGUI_IF_Hours": "%1 heures",
+        "IGUI_IF_LeftEar": "derrière l'oreille gauche",
+        "IGUI_IF_RightEar": "derrière l'oreille droite"
+    },
+    "Sandbox": {
+        "Sandbox_KnoxInsects": "Insectes agaçants de la région de Knox",
+        "Sandbox_KnoxInsects_BiteRate": "Fréquence des piqûres (%)",
+        "Sandbox_KnoxInsects_BiteRate_tooltip": "100 est la normale, 50 deux fois moins souvent, 0 jamais. Compte aussi pour les tiques et les aoûtats.",
+        "Sandbox_KnoxInsects_TickFever": "Fièvre à tiques",
+        "Sandbox_KnoxInsects_TickFever_tooltip": "Une tique qui reste accrochée plus de 12 heures peut vous donner une fièvre quelques jours plus tard. Les antibiotiques la guérissent. Ce n'est jamais l'infection des zombies."
+    },
+    "ItemName": {
+        "InsectFeedback.ThymePulp": "Pulpe de thym",
+        "InsectFeedback.OreganoPulp": "Pulpe d'origan",
+        "InsectFeedback.LemonGrassPulp": "Pulpe de citronnelle",
+        "InsectFeedback.BasilPulp": "Pulpe de basilic",
+        "InsectFeedback.RosemaryPulp": "Pulpe de romarin",
+        "InsectFeedback.MintPulp": "Pulpe de menthe",
+        "InsectFeedback.LavenderPulp": "Pulpe de lavande"
+    },
+    "Recipes": {
+        "CrushThymePulp": "Broyer du thym en pulpe",
+        "CrushOreganoPulp": "Broyer de l'origan en pulpe",
+        "CrushLemonGrassPulp": "Broyer de la citronnelle en pulpe",
+        "CrushBasilPulp": "Broyer du basilic en pulpe",
+        "CrushRosemaryPulp": "Broyer du romarin en pulpe",
+        "CrushMintPulp": "Broyer de la menthe en pulpe",
+        "CrushLavenderPulp": "Broyer de la lavande en pulpe"
+    }
+}

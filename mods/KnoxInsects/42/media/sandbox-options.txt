@@ -1,0 +1,4 @@
+VERSION = 1,
+
+option KnoxInsects.BiteRate { type = integer, min = 0, max = 300, default = 100, page = KnoxInsects, translation = KnoxInsects_BiteRate, }
+option KnoxInsects.TickFever { type = boolean, default = true, page = KnoxInsects, translation = KnoxInsects_TickFever, }

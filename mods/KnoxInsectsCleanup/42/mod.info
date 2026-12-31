@@ -1,0 +1,6 @@
+name=Knox Country Annoying Insects: Cleanup
+id=KnoxInsectsCleanup
+description=Taking Knox Country Annoying Insects out of a save? Turn that mod and its Acadian Odyssey addon off and this one on, load the save and wait for the message: it ends a tick fever and removes everything else that mod stored with your character. Then quit and turn this one off too. It touches nothing else. Single player.
+modversion=1.2
+versionMin=42.22.0
+incompatible=\KnoxInsects,\InsectFeedback

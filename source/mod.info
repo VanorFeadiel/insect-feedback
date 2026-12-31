@@ -1,5 +1,0 @@
-name=Insect Bites: Messages and Repellent
-id=InsectFeedback
-description=For the maps Isolated Isle, Restless Waters and Lost Province. Shows a message when an insect bites or stings you, and makes Insect Repellent work: each dose keeps insects away for 6 hours. Herbalists, bushcrafters and readers of the Wilderness Survival magazine can crush herbs in a mortar into a pulp that protects for up to 3 hours: thyme, oregano, lemongrass, basil, rosemary, mint and lavender. Fresh lemongrass, basil, mint and lavender also work straight from the plant, mostly for half as long. Clothes block bites, at the strength those maps intended, unless there is a hole where the insect bites. Does nothing without one of those maps. Single player.
-modversion=0.6
-versionMin=42.22.0

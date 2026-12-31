@@ -1,0 +1,7 @@
+{
+    "Sandbox_KnoxInsects": "Knox Country Annoying Insects",
+    "Sandbox_KnoxInsects_BiteRate": "How often they bite (%)",
+    "Sandbox_KnoxInsects_BiteRate_tooltip": "100 is normal, 50 half as often, 0 never. Counts for ticks and chiggers too.",
+    "Sandbox_KnoxInsects_TickFever": "Tick fever",
+    "Sandbox_KnoxInsects_TickFever_tooltip": "A tick that stays on for more than 12 hours can give you a fever some days later. Antibiotics cure it. It is never the zombie infection."
+}
