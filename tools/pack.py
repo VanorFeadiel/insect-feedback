@@ -10,6 +10,7 @@ def build(mod, prefix):
     shutil.copytree(src / "lua", base / "media/lua"); shutil.copy(src / "mod.info", base / "mod.info")
     if (src / "scripts").exists(): shutil.copytree(src / "scripts", base / "media/scripts")
     if (src / "sandbox-options.txt").exists(): shutil.copy(src / "sandbox-options.txt", base / "media")
+    for f in re.findall(r"^(?:poster|icon)=(\S+)", (src / "mod.info").read_text("utf8"), re.M): shutil.copy(src / "pictures" / f, base)      # made by make_pictures.py
     (out / "common").mkdir(); (out / "common/readme.txt").write_text("Files for all game versions go here. This mod has none.\n")
     used = set(re.findall(prefix, "".join(p.read_text("utf8") for p in (src / "lua").rglob("*.lua"))))
     if not (src / "text").exists():
